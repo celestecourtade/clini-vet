@@ -1,0 +1,64 @@
+---
+export async function getStaticPaths() {
+  return [
+    { params: { id: '1' } },
+    { params: { id: '2' } },
+  ];
+}
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const { id } = Astro.params;
+
+// Datos de ejemplo
+
+
+const pets = [
+  { id: '1', name: 'Firulais', species: 'Dog', breed: 'Labrador', age: 5, owner: { name: 'Juan Perez', phone: '+123456789' } },
+  { id: '2', name: 'Michi', species: 'Cat', breed: 'Siamese', age: 3, owner: { name: 'Ana Gomez', phone: '+987654321' } },
+];
+
+const consultationsData: Record<string, { date: string, diagnosis: string, treatment: string, notes: string }[]> = {
+  '1': [
+    { date: '2025-08-01', diagnosis: 'Otitis', treatment: 'Cleaning and antibiotics', notes: 'Follow-up in two weeks' },
+  ],
+  '2': [
+    { date: '2025-07-15', diagnosis: 'Feline flu', treatment: 'Rest and vitamins', notes: 'Monitor temperature daily' },
+  ],
+};
+
+// Buscar mascota
+const pet = id ? pets.find((p) => p.id === id) : null;
+
+// Usar optional chaining para evitar errores si id no existe
+const consultations = id && consultationsData[id] ? consultationsData[id] : [];
+---
+
+<BaseLayout title={pet ? pet.name : 'Pet not found'}>
+  {pet ? (
+    <section>
+      <h1>{pet.name}</h1>
+      <p>{pet.species} - {pet.breed}</p>
+      <p>Age: {pet.age}</p>
+      <p>Owner: {pet.owner.name} ({pet.owner.phone})</p>
+
+      <h2>Medical History</h2>
+      {consultations.length === 0 ? (
+        <p>No consultations registered.</p>
+      ) : (
+        <ul>
+          {consultations.map((c) => (
+            <li>
+              <p><strong>Date:</strong> {c.date}</p>
+              <p><strong>Diagnosis:</strong> {c.diagnosis}</p>
+              <p><strong>Treatment:</strong> {c.treatment}</p>
+              <p><strong>Notes:</strong> {c.notes}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ) : (
+    <p>Pet not found.</p>
+  )}
+</BaseLayout>

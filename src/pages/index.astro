@@ -1,11 +1,76 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const pets = [
+  { id: '1', name: 'Firulais', species: 'Dog', owner: 'Juan Perez' },
+  { id: '2', name: 'Michi', species: 'Cat', owner: 'Ana Gomez' },
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Pets">
+  <section class="pets">
+    <h1 class="pets__title">Pets</h1>
+    <ul class="pets__list">
+      {pets.map(pet => (
+        <li id={`pet-${pet.id}`} class="pets__item">
+          <a href={`/pets/${pet.id}`} class="pets__link">
+            <strong>{pet.name}</strong> — {pet.species} — Owner: {pet.owner}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <style>
+    .pets {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pets__title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #276749; /* Dark green */
+      margin-bottom: 1rem;
+    }
+
+    .pets__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pets__item {
+      background-color: white;
+      border-radius: 0.25rem;
+      padding: 1rem;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s ease;
+    }
+
+    .pets__item:hover {
+      background-color: #e6fffa; /* Light mint green */
+    }
+
+    .pets__link {
+      text-decoration: none;
+      color: #2f4f4f;
+      font-size: 1rem;
+      display: block;
+      width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      .pets__title {
+        font-size: 1.5rem;
+      }
+      .pets__item {
+        padding: 0.75rem;
+      }
+      .pets__link {
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title ? `${title} | Clinivet` : 'Clinivet'}</title>
+  </head>
+  <body class="layout">
+    <header class="layout__header">Clinivet</header>
+    <nav class="layout__nav">
+      <a href="/" class="layout__nav-link" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Pets</a>
+      <a href="/consultations/new" class="layout__nav-link" aria-current={Astro.url.pathname.startsWith('/consultations') ? 'page' : undefined}>New Consultation</a>
+    </nav>
+    <main class="layout__main">
+      <slot />
+    </main>
+
+    <style>
+      .layout {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0faf6;
+        color: #2f4f4f;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .layout__header {
+        background-color: #2f855a;
+        color: white;
+        padding: 1rem 2rem;
+        font-size: 1.8rem;
+        font-weight: 700;
+        box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+      }
+      .layout__nav {
+        background-color: #38a169;
+        padding: 0.75rem 2rem;
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .layout__nav-link {
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1rem;
+        padding-bottom: 0.25rem;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s ease;
+      }
+      .layout__nav-link[aria-current="page"] {
+        border-bottom-color: #22543d;
+      }
+      .layout__nav-link:hover {
+        border-bottom-color: #22543d;
+      }
+      .layout__main {
+        max-width: 56.25rem; /* 900px */
+        margin: 2rem auto;
+        padding: 0 1rem;
+        flex-grow: 1;
+      }
+
+      @media (max-width: 480px) {
+        .layout__header {
+          font-size: 1.5rem;
+          padding: 1rem;
+        }
+        .layout__nav {
+          padding: 0.5rem 1rem;
+        }
+        .layout__nav-link {
+          font-size: 0.875rem;
+        }
+        .layout__main {
+          margin: 1rem auto;
+          padding: 0 0.5rem;
+        }
+      }
+    </style>
+  </body>
+</html>
